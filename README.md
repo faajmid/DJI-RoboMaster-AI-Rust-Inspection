@@ -1,12 +1,20 @@
-﻿# RoboMaster Rust Inspection
+# Autonomous AI Rust Detection and Inspection Using DJI RoboMaster EP Core
 
-Autonomous visual rust inspection with a DJI RoboMaster EP Core. The robot finds the wall normal, holds a nominal 30 cm standoff, and scans sideways while a CPU-based image classifier evaluates the live camera feed.
+![Python 3.8](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white)
+![DJI RoboMaster SDK](https://img.shields.io/badge/DJI-RoboMaster_SDK-202020)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer_vision-5C3EE8?logo=opencv&logoColor=white)
+![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-CPU_inference-005CED?logo=onnx&logoColor=white)
+![MobileNetV4](https://img.shields.io/badge/Model-MobileNetV4--Conv--Medium-20898C)
+
+A robotics engineering project for autonomous visual corrosion inspection with the DJI RoboMaster EP Core. ToF range, IMU attitude, and chassis odometry guide wall alignment and maintain a nominal 30 cm standoff. A MobileNetV4 classifier runs on the host CPU and confirms rust severity as the robot scans sideways.
+
+[Demonstration](#demonstration) ? [Technology stack](#technology-stack) ? [Setup](#setup-and-operation) ? [Wall following](#autonomous-inspection) ? [Model evaluation](#verified-evaluation)
 
 ## Demonstration
 
-[![RoboMaster EP Core inspecting a wall with the live ROI overlay](docs/demo-thumbnail.jpg)](Video.mp4)
+[![Animated preview of the DJI RoboMaster EP Core scanning a wall](docs/demo-preview.gif)](Video.mp4)
 
-[Open the recorded demonstration](Video.mp4). The video shows the physical robot and its inspection overlay.
+[Open the full demonstration video](Video.mp4) ? [Static thumbnail](docs/demo-thumbnail.jpg). The video shows the physical robot and its inspection overlay.
 
 ## Hardware and software
 
@@ -45,6 +53,20 @@ flowchart LR
     W --> F --> A
     W --> V
 ```
+
+## Technology Stack
+
+| Technology | Role in the project |
+|---|---|
+| Visual Studio Code | Development environment |
+| Python 3.8.9 | Application runtime on Windows x64 |
+| DJI RoboMaster SDK 0.1.1.68 | Robot connection, camera stream, telemetry, motor commands, LEDs, and audio |
+| OpenCV 5.1.0.95 | Live preview, ROI display, and BGR-to-RGB conversion |
+| Pillow 10.4.0 | Bilinear resize and center crop for model input |
+| NumPy 1.24.4 | Image tensors, normalization, and prediction scoring |
+| ONNX Runtime 1.19.2 | Single-threaded CPU inference for the MobileNetV4-Conv-Medium model |
+
+See [requirements.txt](requirements.txt) for the pinned runtime dependencies.
 
 ## Setup and operation
 
@@ -148,6 +170,11 @@ Heavy Rust recall was **15/17 (88.24%)**. Heavy Rust precision was **15/19 (78.9
 |---|---:|---|
 | [rust_model.onnx](rust_model.onnx) | 32.10 MiB | Standard Git push |
 | [Video.mp4](Video.mp4) | 11.11 MiB | Standard Git push |
+| [docs/demo-preview.gif](docs/demo-preview.gif) | 1.51 MiB | Short looping excerpt from the demonstration |
 | [docs/demo-thumbnail.jpg](docs/demo-thumbnail.jpg) | Small JPEG | Frame extracted from the original video |
 
 GitHub's standard Git threshold is 100 MiB per file, with warnings above 50 MiB. The model exceeds the 25 MiB browser upload limit, so use Git for a future upload. [GitHub file size limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+## Author
+
+**[Fahad Alajmi](https://github.com/faajmid)** ? Robotics engineering project.
