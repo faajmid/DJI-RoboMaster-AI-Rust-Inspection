@@ -1,0 +1,63 @@
+﻿# Environments and downloaded dependencies
+.venv/
+.venv*/
+venv/
+env/
+.ai-venv/
+node_modules/
+vendor/
+wheelhouse/
+build/
+dist/
+*.egg-info/
+.torch-cache/
+
+# Caches and temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Machine-local tooling
+.vscode/
+.idea/
+.codex/
+.claude/
+/AGENTS.md
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+.netrc
+.pypirc
+.aws/
+.ssh/
+credentials*.json
+secrets*.json
+config.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local research data and training artifacts
+/rust_dataset_3class/
+dataset/
+datasets/
+captures/
+results/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
