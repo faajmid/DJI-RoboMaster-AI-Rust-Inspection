@@ -8,13 +8,13 @@
 
 A robotics engineering project for autonomous visual corrosion inspection with the DJI RoboMaster EP Core. ToF range, IMU attitude, and chassis odometry guide wall alignment and maintain a nominal 30 cm standoff. A MobileNetV4 classifier runs on the host CPU and confirms rust severity as the robot scans sideways.
 
-[Demonstration](#demonstration) ? [Technology stack](#technology-stack) ? [Setup](#setup-and-operation) ? [Wall following](#autonomous-inspection) ? [Model evaluation](#verified-evaluation)
+[Demonstration](#demonstration) · [Technology stack](#technology-stack) · [Setup](#setup-and-operation) · [Wall following](#autonomous-inspection) · [Model evaluation](#verified-evaluation)
 
 ## Demonstration
 
 [![Animated preview of the DJI RoboMaster EP Core scanning a wall](docs/demo-preview.gif)](Video.mp4)
 
-[Open the full demonstration video](Video.mp4) ? [Static thumbnail](docs/demo-thumbnail.jpg). The video shows the physical robot and its inspection overlay.
+[Open the full demonstration video](Video.mp4) · [Static thumbnail](docs/demo-thumbnail.jpg). The video shows the physical robot and its inspection overlay.
 
 ## Hardware and software
 
@@ -110,31 +110,31 @@ The robot initially moves to the negative sweep endpoint. On the sweep toward th
 
 Let $r$ be the ToF range in meters, $\psi$ the measured yaw, and $(x,y)$ the chassis odometry position. For each synchronized measurement, the controller estimates a wall hit:
 
-$$
-\mathbf p=(x+r\cos\psi,\;y+r\sin\psi).
-$$
+```math
+\mathbf{p}=(x+r\cos\psi,\;y+r\sin\psi).
+```
 
-It rotates hits into coordinates aligned with the current heading reference and fits normal position $n$ against lateral position $s$. With $m=\operatorname{cov}(s,n)/\operatorname{var}(s)$, the heading reference updates as:
+It rotates hits into coordinates aligned with the current heading reference and fits normal position $n$ against lateral position $s$. With $m=\mathrm{cov}(s,n)/\mathrm{var}(s)$, the heading reference updates as:
 
-$$
-\psi_{\mathrm{ref}}\leftarrow\operatorname{wrap}\!\left(\psi_{\mathrm{ref}}-0.025\arctan m\right).
-$$
+```math
+\psi_{\mathrm{ref}}\leftarrow\mathrm{wrap}\left(\psi_{\mathrm{ref}}-0.025\arctan m\right).
+```
 
 The fit uses up to **4 s** of hits. It updates the reference only when they span at least **0.20 m** laterally and the root mean square residual is at most **0.015 m**. Angles are converted to radians for trigonometry and back to degrees for chassis commands.
 
 During wall following, $r_f$ is the median of the latest five distinct ToF readings. Heading error $e_\psi$ wraps to $[-180^\circ,180^\circ)$. The controller projects range onto the estimated wall normal and subtracts the reference distance:
 
-$$
-e_\psi=\operatorname{wrap}(\psi_{\mathrm{ref}}-\psi),\qquad
-e_d=r_f\cos(e_\psi)-0.30\,\mathrm m.
-$$
+```math
+e_\psi=\mathrm{wrap}(\psi_{\mathrm{ref}}-\psi),\qquad
+e_d=r_f\cos(e_\psi)-0.30\,\mathrm{m}.
+```
 
 Forward and yaw corrections before speed limits and deadbands are:
 
-$$
+```math
 v_x=0.60e_d,\qquad
 \omega=1.20e_\psi-0.15\dot{\psi}_f.
-$$
+```
 
 The controller estimates yaw rate from successive time-stamped attitudes, handles wraparound, and low-pass filters the result. The distance deadband is **0.002 m**. Turning is suppressed when both heading error and yaw rate are within **0.05°** and **0.2°/s**. Forward and yaw corrections are limited to **0.12 m/s** and **6°/s** during inspection. The nominal lateral command starts at **−0.07 m/s** (left) and alternates with **+0.07 m/s** (right).
 
@@ -177,4 +177,4 @@ GitHub's standard Git threshold is 100 MiB per file, with warnings above 50 MiB.
 
 ## Author
 
-**[Fahad Alajmi](https://github.com/faajmid)** ? Robotics engineering project.
+**[Fahad Alajmi](https://github.com/faajmid)** · Robotics engineering project.
